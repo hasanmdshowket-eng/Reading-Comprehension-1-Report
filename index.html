@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Reading Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using a serif font stack as requested, which includes Times New Roman */
+        body {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+        
+        /* Custom styles for visual elements */
+        .report-card {
+            @apply bg-white shadow-lg rounded-xl overflow-hidden mb-6;
+        }
+        
+        .card-header {
+            @apply bg-gray-100 p-4 border-b border-gray-200;
+        }
+        
+        .card-header h2 {
+            @apply text-xl font-bold text-gray-800;
+        }
+        
+        .card-header h3 {
+            @apply text-lg font-semibold text-gray-700;
+        }
+        
+        .card-body {
+            @apply p-6;
+        }
+        
+        .score-correct {
+            @apply text-green-700 font-semibold;
+        }
+        
+        .score-partial {
+            @apply text-orange-600 font-semibold;
+        }
+        
+        .score-incorrect {
+            @apply text-red-700 font-semibold;
+        }
+
+        .summary-box {
+            @apply bg-blue-50 border border-blue-200 rounded-lg p-4;
+        }
+
+        .plan-week {
+            @apply bg-white shadow-md rounded-lg overflow-hidden mb-4;
+        }
+        .plan-header {
+            @apply bg-blue-600 text-white p-3;
+        }
+        .plan-body {
+            @apply p-4;
+        }
+
+        .list-check li {
+            @apply relative pl-7;
+        }
+        .list-check li::before {
+            content: '✔';
+            @apply absolute left-0 top-1 text-green-600 font-bold;
+        }
+        
+        .list-cross li {
+            @apply relative pl-7;
+        }
+        .list-cross li::before {
+            content: '✘';
+            @apply absolute left-0 top-1 text-red-600 font-bold;
+        }
+
+        .list-arrow li {
+             @apply relative pl-7;
+        }
+        .list-arrow li::before {
+            content: '→';
+            @apply absolute left-0 top-1 text-blue-600 font-bold;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-700 p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-8 p-6 bg-white shadow-xl rounded-xl border-t-8 border-blue-700">
+            <h1 class="text-4xl font-bold text-blue-800 mb-2">Reading Comprehension Report</h1>
+            <p class="text-2xl font-semibold text-gray-800">Nadol Kaewyen</p>
+        </header>
+        
+        <!-- Overall Score Section -->
+        <div class="report-card text-center">
+            <div class="card-body grid grid-cols-1 sm:grid-cols-2 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
+                <div class="flex flex-col justify-center items-center p-4">
+                    <span class="text-lg uppercase tracking-wider text-gray-500">Overall Score</span>
+                    <span class="text-7xl font-bold text-blue-700">11 <span class="text-5xl text-gray-500">/ 15</span></span>
+                    <span class="text-2xl font-semibold text-blue-700 mt-1">(≈ 73%)</span>
+                </div>
+                <div class="flex flex-col justify-center items-center p-4">
+                    <span class="text-lg uppercase tracking-wider text-gray-500">Approximate Level</span>
+                    <p class="text-2xl font-semibold text-center text-gray-800 mt-2">
+                        Secure B1 → moving toward B1+/B2 in main idea skills
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Marking Breakdown -->
+        <div class="report-card">
+            <div class="card-header">
+                <h2>1. Marking Breakdown</h2>
+            </div>
+            <div class="card-body space-y-6">
+                
+                <!-- Passage 1 -->
+                <div>
+                    <h3 class="text-lg font-bold text-blue-700 border-b pb-2 mb-3">PASSAGE 1 – The Quiet Bus Experiment</h3>
+                    <ul class="space-y-2">
+                        <li><strong>Q1 (MCQ):</strong> <span class="score-correct">Correct (B) → 1</span></li>
+                        <li><strong>Q2 (Effect):</strong> <span class="score-correct">Core idea (calmer + better talk) is there. → 1</span></li>
+                        <li><strong>Q3 (Why):</strong> <span class="score-partial">Weak explanation, not clearly linked. → 0.5</span></li>
+                        <li><strong>Q4 (MCQ):</strong> <span class="score-correct">Correct (C) → 1</span></li>
+                        <li><strong>Q5 (Topic sentence):</strong> <span class="score-correct">Clear & aligned. → 1</span></li>
+                    </ul>
+                    <div class="text-right font-bold text-lg text-blue-800 mt-3 p-2 bg-blue-50 rounded">
+                        Passage 1 Subtotal: 4.5 / 5
+                    </div>
+                </div>
+                
+                <!-- Passage 2 -->
+                <div>
+                    <h3 class="text-lg font-bold text-blue-700 border-b pb-2 mb-3">PASSAGE 2 – The Reading Challenge That Changed Its Rules</h3>
+                    <ul class="space-y-2">
+                        <li><strong>Q1 (Misunderstanding):</strong> <span class="score-correct">Idea of "fake good readers" basically right. → 1</span></li>
+                        <li><strong>Q2 (New rule):</strong> <span class="score-partial">Doesn’t clearly state move from quantity → understanding. → 0.5</span></li>
+                        <li><strong>Q3 (Top readers stop):</strong> <span class="score-partial">Sentence confused. Partial understanding. → 0.5</span></li>
+                        <li><strong>Q4 (MCQ):</strong> <span class="score-correct">Correct (C) → 1</span></li>
+                        <li><strong>Q5 (Topic sentence):</strong> <span class="score-correct">Correct contrast, idea is there. → 1</span></li>
+                    </ul>
+                    <div class="text-right font-bold text-lg text-blue-800 mt-3 p-2 bg-blue-50 rounded">
+                        Passage 2 Subtotal: 4 / 5
+                    </div>
+                </div>
+                
+                <!-- Passage 3 -->
+                <div>
+                    <h3 class="text-lg font-bold text-blue-700 border-b pb-2 mb-3">PASSAGE 3 – The Café Without Wi-Fi</h3>
+                    <ul class="space-y-2">
+                        <li><strong>Q1 (Central message):</strong> <span class="score-correct">Excellent: clear understanding. → 1</span></li>
+                        <li><strong>Q2 (Contrast):</strong> <span class="score-partial">Very general, partial answer. → 0.5</span></li>
+                        <li><strong>Q3 (Slogan):</strong> <span class="score-incorrect">Left blank. → 0</span></li>
+                        <li><strong>Q4 (MCQ):</strong> <span class="score-correct">Correct (B) → 1</span></li>
+                        <li><strong>Q5 (Title):</strong> <span class="score-incorrect">Left blank. → 0</span></li>
+                    </ul>
+                    <div class="text-right font-bold text-lg text-blue-800 mt-3 p-2 bg-blue-50 rounded">
+                        Passage 3 Subtotal: 2.5 / 5
+                    </div>
+                </div>
+
+                <!-- Band Interpretation -->
+                <div class="summary-box mt-6">
+                    <h4 class="font-bold text-lg text-blue-800">Band Interpretation (70–79%)</h4>
+                    <p class="mt-1">Good grasp of main ideas, but needs:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Clearer explanations</li>
+                        <li>More precise paraphrasing</li>
+                        <li>Stronger completion & depth in constructed answers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Diagnostic Report -->
+        <div class="report-card">
+            <div class="card-header">
+                <h2>2. Diagnostic Report</h2>
+            </div>
+            <div class="card-body grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Strengths -->
+                <div>
+                    <h3 class="text-xl font-bold text-green-700 mb-3">Strengths</h3>
+                    <ul class="space-y-3 list-check">
+                        <li><strong>Main idea recognition is strong.</strong> (All MCQs correct).</li>
+                        <li><strong>Understands key contrasts.</strong> (Fake vs real reading; tech vs human).</li>
+                        <li><strong>Can create reasonable topic sentences.</strong> (P1 & P2).</li>
+                        <li><strong>Attempts synthesis, not copy-paste.</strong> (Uses his own language).</li>
+                    </ul>
+                </div>
+                <!-- Weaknesses -->
+                <div>
+                    <h3 class="text-xl font-bold text-red-700 mb-3">Weaknesses</h3>
+                    <ul class="space-y-3 list-cross">
+                        <li><strong>Vague / incomplete explanations.</strong> (Answers too general).</li>
+                        <li><strong>Language clarity & precision.</strong> (Phrases like "speakless" hide idea).</li>
+                        <li><strong>Inference about function / purpose is weak.</strong> (Struggles with "why" questions).</li>
+                        <li><strong>Task completion & stamina.</strong> (Two blanks in Passage 3).</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Key Areas for Improvement -->
+            <div class="border-t border-gray-200">
+                <div class="card-header bg-gray-50">
+                    <h3 class="text-xl font-bold text-gray-800">Key Areas for Improvement</h3>
+                </div>
+                <div class="card-body">
+                    <ol class="space-y-3 list-decimal list-inside">
+                        <li><strong>Explain with evidence:</strong> Move from "because it makes them peaceful" to "because the short quiet rule... sets a calm tone..."</li>
+                        <li><strong>Answer structure (especially "why"):</strong> Teach simple frames ("This shows that...", "This is important because...").</li>
+                        <li><strong>Precise paraphrasing:</strong> Move from "fake", "tricky" to "superficial reading", "genuine understanding".</li>
+                        <li><strong>Complete all items:</strong> Build habit of no blank answers; always attempt.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 1-Month Learning Package -->
+        <div class="report-card border-t-8 border-blue-700">
+            <div class="card-header bg-blue-700 text-white">
+                <h2 class="text-2xl text-white">3. One-Month Learning Package for Nadol</h2>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-6">
+                    <p class="text-lg font-semibold">Goal (1 month): Lift from 73% → 85%+</p>
+                    <p class="text-md text-gray-600">Assume: ~20–30 minutes/day, 5 days/week</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- Week 1 -->
+                    <div class="plan-week">
+                        <div class="plan-header"><h3 class="font-bold text-lg">WEEK 1 – Solidify Main Idea & Topic Sentence</h3></div>
+                        <div class="plan-body">
+                            <p class="font-semibold mb-2">Focus:</p>
+                            <p class="mb-3">Accurate, concise main ideas + spotting topic sentences.</p>
+                            <p class="font-semibold mb-2">Activities:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><strong>Daily 10-min Gist Drill:</strong> Write topic, main idea, and find topic sentence.</li>
+                                <li><strong>Main Idea Filters:</strong> Choose correct main idea from 4 options (too general, too specific, correct).</li>
+                                <li><strong>Language mini-focus:</strong> Use frames like "The passage mainly suggests that..."</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Week 2 -->
+                    <div class="plan-week">
+                        <div class="plan-header"><h3 class="font-bold text-lg">WEEK 2 – Inference & “Why” Answers</h3></div>
+                        <div class="plan-body">
+                            <p class="font-semibold mb-2">Focus:</p>
+                            <p class="mb-3">Explain cause/effect; purpose of rules, contrasts, examples.</p>
+                            <p class="font-semibold mb-2">Activities:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><strong>Why is this detail here?:</strong> Answer "Why did the writer include this?" using "This shows that..." + evidence.</li>
+                                <li><strong>Contrast Explainers:</strong> Write 2-sentence explanations of pairs (difference + what it proves).</li>
+                                <li><strong>Check with you:</strong> Ask "So what?" to push for deeper explanation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Week 3 -->
+                    <div class="plan-week">
+                        <div class="plan-header"><h3 class="font-bold text-lg">WEEK 3 – Paraphrasing & Clear Sentences</h3></div>
+                        <div class="plan-body">
+                            <p class="font-semibold mb-2">Focus:</p>
+                            <p class="mb-3">Say the right idea in clean English.</p>
+                            <p class="font-semibold mb-2">Activities:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><strong>Rewrite Messy Answers:</strong> Workshop his own sentences to improve clarity.</li>
+                                <li><strong>Sentence Frames:</strong> Practice daily ("The new rule shows that...", "This suggests that...").</li>
+                                <li><strong>Short Writing Task:</strong> Write one main idea sentence + one "why" sentence.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Week 4 -->
+                    <div class="plan-week">
+                        <div class="plan-header"><h3 class="font-bold text-lg">WEEK 4 – Exam-Style Practice & Reflection</h3></div>
+                        <div class="plan-body">
+                            <p class="font-semibold mb-2">Focus:</p>
+                            <p class="mb-3">Timed integrated practice; no blanks.</p>
+                            <p class="font-semibold mb-2">Activities:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><strong>Weekly Mock:</strong> 2 new passages, timed (25-30 mins).</li>
+                                <li><strong>Self-Marking with Rubric:</strong> Use a checklist (own words? explained "why"? no blanks?).</li>
+                                <li><strong>Targeted Feedback:</strong> Circle vague/off-topic answers for him to rewrite.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Teacher Summary -->
+        <div class="report-card bg-gray-800 text-gray-100">
+            <div class="card-body">
+                <h3 class="text-xl font-bold text-white mb-4">Quick Teacher Summary for Nadol</h3>
+                <ul class="space-y-3 list-arrow">
+                    <li class="text-lg">“You are very good at seeing the main idea. 👍”</li>
+                    <li class="text-lg">“Next step: explain more clearly. Don’t just say ‘fake readers’ or ‘to highlight the main idea’—say how.”</li>
+                    <li class="text-lg">“Use simple, complete sentences and always give at least one reason from the passage.”</li>
+                    <li class="text-lg">“No blank answers. A short, thoughtful sentence is always better than nothing.”</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
